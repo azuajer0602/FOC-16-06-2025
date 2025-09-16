@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía - Investigación de Operaciones</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #005f87;
+      --secondary: #ff8a00;
+      --accent: #2a9d8f;
+      --light: #f7fbfc;
+      --dark: #2a3b45;
+      --card: #ffffff;
+      --muted: #5d6b72;
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #e6f7ff, #f0f9ff);
+      color: var(--dark);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .infographic {
+      width: 100%;
+      max-width: 1000px;
+      background: transparent;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 40px 30px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="white"/><path d="M20,20 L80,80 M80,20 L20,80" stroke="white" stroke-width="8"/></svg>');
+      background-size: 200px;
+      opacity: 0.1;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 42px;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero .subtitle {
+      margin-top: 12px;
+      font-size: 20px;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2 i {
+      color: var(--secondary);
+    }
+
+    .two-columns {
+      display: flex;
+      gap: 25px;
+    }
+
+    .two-columns > div {
+      flex: 1;
+    }
+
+    .two-columns ul {
+      margin: 8px 0 0 20px;
+    }
+
+    .two-columns li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .two-columns li i {
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .grid {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .chip {
+      background: linear-gradient(90deg, rgba(0, 95, 135, 0.08), rgba(255, 138, 0, 0.06));
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 95, 135, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .chip i {
+      color: var(--secondary);
+    }
+
+    .tools {
+      margin: 8px 0 0 20px;
+    }
+
+    .tools li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tools li i {
+      color: var(--secondary);
+      width: 24px;
+    }
+
+    .cta {
+      margin-top: 25px;
+      text-align: center;
+      color: var(--primary);
+      font-weight: 600;
+      font-style: italic;
+      font-size: 18px;
+      padding: 20px;
+      background: rgba(255, 138, 0, 0.1);
+      border-radius: var(--radius);
+    }
+
+    .history {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .history-content {
+      flex: 2;
+    }
+
+    .history-timeline {
+      flex: 1;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+      color: white;
+      padding: 20px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .history-timeline h3 {
+      margin-bottom: 15px;
+    }
+
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .method-item {
+      background: rgba(42, 157, 143, 0.1);
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .method-icon {
+      background: var(--accent);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .process-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: "";
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      z-index: 1;
+    }
+
+    .step {
+      text-align: center;
+      width: 18%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-number {
+      background: var(--primary);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .step-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .software-icons {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .software-item {
+      text-align: center;
+    }
+
+    .software-icon {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .two-columns {
+        flex-direction: column;
+      }
+      
+      .methods-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .process-steps {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      
+      .process-steps::before {
+        display: none;
+      }
+      
+      .step {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: left;
+      }
+      
+      .software-icons {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="infographic">
+    <header class="hero">
+      <h1><i class="fas fa-chart-line"></i> Investigación de Operaciones</h1>
+      <p class="subtitle">Ciencia para la toma de decisiones óptimas</p>
+    </header>
+
+    <section class="card">
+      <h2><i class="fas fa-info-circle"></i> Definición</h2>
+      <p>Disciplina que aplica métodos analíticos avanzados (matemáticas, estadística y algoritmos) para formular y resolver problemas de decisión, con el objetivo de optimizar procesos y recursos en organizaciones.</p>
+    </section>
+
+    <section class="card two-columns">
+      <div>
+        <h2><i class="fas fa-bullseye"></i> Objetivos</h2>
+        <ul>
+          <li><i class="fas fa-check"></i> Optimizar recursos (tiempo, dinero, materiales)</li>
+          <li><i class="fas fa-check"></i> Minimizar costos y riesgos</li>
+          <li><i class="fas fa-check"></i> Maximizar beneficios y eficiencia</li>
+          <li><i class="fas fa-check"></i> Apoyar decisiones estratégicas y operativas</li>
+          <li><i class="fas fa-check"></i> Mejorar la productividad organizacional</li>
+        </ul>
+      </div>
+      <div>
+        <h2><i class="fas fa-gift"></i> Beneficios</h2>
+        <ul>
+          <li><i class="fas fa-plus"></i> Toma de decisiones basada en datos</li>
+          <li><i class="fas fa-plus"></i> Ahorro de costos y recursos</li>
+          <li><i class="fas fa-plus"></i> Mayor eficiencia organizacional</li>
+          <li><i class="fas fa-plus"></i> Reducción de incertidumbre</li>
+          <li><i class="fas fa-plus"></i> Ventaja competitiva</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-history"></i> Origen e Historia</h2>
+      <div class="history">
+        <div class="history-content">
+          <p>La Investigación de Operaciones surgió durante la Segunda Guerra Mundial cuando los aliados buscaban optimizar sus operaciones militares. Después de la guerra, estas técnicas se aplicaron a problemas industriales y empresariales, evolucionando hasta convertirse en una disciplina científica formal.</p>
+        </div>
+        <div class="history-timeline">
+          <h3>Evolución</h3>
+          <p><i class="fas fa-flag"></i> 1940s: Origen militar</p>
+          <p><i class="fas fa-industry"></i> 1950s: Aplicación industrial</p>
+          <p><i class="fas fa-laptop"></i> 1980s: Software especializado</p>
+          <p><i class="fas fa-globe"></i> Actual: Uso global</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-layer-group"></i> Áreas de aplicación</h2>
+      <div class="grid">
+        <div class="chip"><i class="fas fa-cogs"></i> Producción</div>
+        <div class="chip"><i class="fas fa-truck"></i> Logística</div>
+        <div class="chip"><i class="fas fa-chart-pie"></i> Finanzas</div>
+        <div class="chip"><i class="fas fa-hospital"></i> Salud</div>
+        <div class="chip"><i class="fas fa-store"></i> Comercio</div>
+        <div class="chip"><i class="fas fa-bolt"></i> Energía</div>
+        <div class="chip"><i class="fas fa-plane"></i> Transporte</div>
+        <div class="chip"><i class="fas fa-wifi"></i> Telecomunicaciones</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-tools"></i> Métodos y herramientas</h2>
+      <div class="methods-grid">
+        <div class="method-item">
+          <div class="method-icon">
+            <i class="fas fa-project-diagram"></i>
+          </div>
+          <div>
+            <h3>Programación lineal</h3>
+            <p>Optimización de recursos</p>
+          </div>
+        </div>
+        <div class="method-item">
+          <div class="method-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div>
+            <h3>Teoría de colas</h3>
+            <p>Gestión de esperas</p>
+          </div>
+        </div>
+        <div class="method-item">
+          <div class="method-icon">
+            <i class="fas fa-boxes"></i>
+          </div>
+          <div>
+            <h3>Modelos de inventario</h3>
+            <p>Gestión de almacenes</p>
+          </div>
+        </div>
+        <div class="method-item">
+          <div class="method-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <div>
+            <h3>Simulación</h3>
+            <p>Modelado de escenarios</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-sitemap"></i> Proceso de la IO</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-text">Identificar el problema</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-text">Formular modelo matemático</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-text">Recolectar datos</div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-text">Resolver el modelo</div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-text">Implementar solución</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-desktop"></i> Software utilizado</h2>
+      <div class="software-icons">
+        <div class="software-item">
+          <div class="software-icon">
+            <i class="fas fa-file-excel"></i>
+          </div>
+          <div>Excel Solver</div>
+        </div>
+        <div class="software-item">
+          <div class="software-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <div>Python</div>
+        </div>
+        <div class="software-item">
+          <div class="software-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div>LINGO</div>
+        </div>
+        <div class="software-item">
+          <div class="software-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div>MATLAB</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cta">
+      <p><i class="fas fa-quote-left"></i> La Investigación de Operaciones convierte problemas complejos en soluciones inteligentes. <i class="fas fa-quote-right"></i></p>
+    </footer>
+  </main>
+</body>
+</html>
